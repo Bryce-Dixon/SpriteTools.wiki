@@ -1,4 +1,5 @@
 Welcome to the SpriteTools wiki!
 
 # Tutorial
-### [1. Creating an Animation](https://github.com/BtheDestroyer/SpriteTools/wiki/1.-Creating-an-Animation)
+### [Tutorial) Creating an Animation](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial)-Creating-an-Animation)
+### [Tutorial) Rendering an Animation](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial)-Rendering-an-Animation)
