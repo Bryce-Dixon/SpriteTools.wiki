@@ -1,12 +1,11 @@
-# Creating an Animation
-## 1. Preparing Your Spritesheet
+# 1. Preparing Your Spritesheet
 When creating a spritesheet, make sure each of the frames of animation are starting from the left and with each frame is directly to the right of the previous one. Also, all frames of an animation must be the same size. Different animations on the same spritesheet can have different sizes, but it's recommended that all animations are the same size if possible.
 
 Here's an example of a spritesheet for Link from The Legend of Zelda: Minish Cap.
 
 ![Example Spritesheet](https://www.dropbox.com/s/wfkykx58om3afg0/Overworld.png?dl=1)
 
-## 2. Importing Your Spritesheet for SF2D
+# 2. Importing Your Spritesheet for SF2D
 First, export your spritesheet in a .c format. If you don't know how to do this, Gimp is a free multiplatform image editor that allows you to export in .c. Once it's exported, open it and make sure the first line is `const struct {`. If it contains something like `static`, *make sure to remove it*! Then, put the image's .c file into `/source/textures/` so it can be read by the compiler.
 
 In your `main.c`, add the following block:
@@ -24,7 +23,7 @@ Make sure you change `IMAGE_NAME` to whatever the name was in your image's .c fi
 
 ![My image's .c](http://puu.sh/qfiV7/0071c39d42.png)
 
-## 3. Making the Animation variable
+# 3. Making the Animation variable
 
 Animation variables are stored in the structure type `st_anim`.
 
