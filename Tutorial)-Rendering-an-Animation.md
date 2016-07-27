@@ -61,6 +61,32 @@ st_animation_frame_current_nochange(Link_Overworld_Walking_Down, 40, 158);
 sf2d_end_frame();
 ```
 
+# 7. Debugging Animations
+
+If something isn't working and you're not quite sure why, you can use `st_animation_print()` to print all the info of an `st_anim` onto your screen. **NOTE**: Remember to use `consoleInit()` first!
+
+    st_animation_print(st_anim anim);
+
+Example:
+```C
+consoleInit(GFX_BOTTOM, NULL);
+while(aptMainLoop()){
+    st_animation_print(Link_Overworld);
+}
+```
+
+# 8. Other Animation Functions
+
+Here are a few more functions you can use with animations:
+```C
+//functions like st_animation_frame_current(), but plays backwards!
+st_animation_frame_previous(st_anim *anim, int xrend, int yrend);
+//displays the frame before the current one. functions like st_animation_frame_previous(), but doesn't change the currentframe
+st_animation_frame_previous_nochange(st_anim anim, int xrend, int yrend);
+//changes current frame to given int
+st_animation_frame_set(st_anim anim, int frame)
+```
+
 ## Navigation
 ### [<--{Prev}----](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-an-Animation)
 ### ----{Next}-->
