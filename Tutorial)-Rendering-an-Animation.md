@@ -23,4 +23,44 @@ while(aptMainLoop()){
 
 The result is our frame displayed at 40, 80:
 
-![http://i.imgur.com/9a4hSQt.png](http://i.imgur.com/9a4hSQt.png)
+![Citra screenshot](http://i.imgur.com/9a4hSQt.png)
+
+# 5. Playing an Animation
+
+Now, showing a frame is alright, but animations are all about showing a bunch of them one after another, so let's do that! Animations can be played in a few ways, lets start by replacing `st_animation_frame()` `st_animation_frame_current()`:
+
+    st_animation_frame_current(st_anim *panim, int xrend, int yrend);
+
+Example:
+
+    st_animation_frame_current(&Link_Overworld_Walking_Down, 40, 80);
+
+Now if you run it on your 3DS, it will play the full animation. The thing is, it's a little fast. That's because `st_animation_frame_current()` ignores an animation's `framepause` value. Now let's change `st_animation_frame_current()` to `st_animation_play()`.
+
+    st_animation_play(st_anim *panim, int xrend, int yrend);
+
+Example:
+
+    st_animation_play(&Link_Overworld_Walking_Down, 40, 80);
+
+Now if you run your code, it will play your animation at a slower speed. If it's still playing at full speed, check the line with `st_animation_create()` and make sure your `framepause` input is higher than 0. My personal recommendation is 2.
+
+# 6. Playing Animations in More than One Place
+
+If you've tried to run `st_animation_play()` or `st_animation_frame_current()` for the same animation twice to display it in two places, you may have noticed that it plays faster than it should or may even skip frames which is not ideal. Conveniently, this is where the function `st_animation_frame_current_nochange()` comes in. It lets you render the current frame of an animation like `st_animation_frame_current()` but doesn't increment the `currentframe` of the supplied `st_anim`, meaning you can use it multiple times without the animation counting mroe frames than it should.
+
+    st_animation_frame_current_nochange(st_anim anim, int xrend, int yrend);
+
+Example:
+```C
+sf2d_start_frame(GFX_TOP, GFX_LEFT);
+st_animation_play(&Link_Overworld_Walking_Down, 40, 80);
+st_animation_frame_current_nochange(Link_Overworld_Walking_Down, 40, 106);
+st_animation_frame_current_nochange(Link_Overworld_Walking_Down, 40, 132);
+st_animation_frame_current_nochange(Link_Overworld_Walking_Down, 40, 158);
+sf2d_end_frame();
+```
+
+## Navigation
+### [<--{Prev}----](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-an-Animation)
+### ----{Next}-->
