@@ -79,6 +79,8 @@ while(aptMainLoop()){
 
 Here are a few more functions you can use with animations:
 ```C
+//functions like st_animation_play(), but also stretches the image by a multiple of 'stretch'
+st_animation_play_stretch(st_anim *anim, int xrend, int yrend, float stretch);
 //functions like st_animation_frame_current(), but plays backwards!
 st_animation_frame_previous(st_anim *anim, int xrend, int yrend);
 //displays the frame before the current one. functions like st_animation_frame_previous(), but doesn't change the currentframe
