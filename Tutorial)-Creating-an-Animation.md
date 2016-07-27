@@ -54,3 +54,6 @@ Example:
     st_anim Link_Overworld_Walking_Down = st_animation_create(Link_Overworld, 9, 2, 0, 26, 26, 26);
 
 The difference between the two is that `st_animation_create_simple()` doesn't allow you to define `framepause`, `ytop`, or `xleft`, meaning it should really only be used if your animation is one frame and located at the top left of your spritesheet. For example, my spritesheet's "Standing Down" animation is only 1 frame and located at the top left, so I used the shorter function.
+
+## Navigation
+### [----{Next}-->](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Rendering-an-Animation)
