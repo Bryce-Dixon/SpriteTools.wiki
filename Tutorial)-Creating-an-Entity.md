@@ -106,4 +106,44 @@ Here's a list of different control methods:
 
 # 11. Adding Entities to an Array
 
-TBA
+Setting entities in an array is nice, but it's not very efficient for most circumstances. This is where `st_entity_add()` and `st_entity_add_simple()` help out.
+
+```C
+st_entity_add(st_ent ent[], int total, st_anim anim0, st_anim anim1, st_anim anim2, st_anim anim3, st_anim anim4, st_anim anim5, st_anim anim6, st_anim anim7, int x, int y, int xhot, int yhot, int speed, int dir, bool moving, int control)
+st_entity_add_simple(st_ent ent[], int total, st_anim anim0, int x, int y, int xhot, int yhot, int speed, int control)
+```
+
+Obviously, there are positives and negatives to both of these when compared to each other. `st_entity_add()` gives more control and versatility, but requires much more information. `st_entity_add_simple()` is much shorter, but is very limited. The key difference between them and `st_entity_set()` is that they will automatically choose an available slot of an entity array to fill, meaning you don't need to keep track yourself!
+
+Example:
+
+```C
+//this will make an entity in the first open slot at (50,100) facing down with its hotspot at (13,13) (center),
+//a speed of 2, and have it be controlled with the D-pad
+st_entity_add(Entities, totalEntities, Link_Overworld_Standing_Down, Link_Overworld_Standing_Up, Link_Overworld_Standing_Left, Link_Overworld_Standing_Right, Link_Overworld_Walking_Down, Link_Overworld_Walking_Up, Link_Overworld_Walking_Left, Link_Overworld_Walking_Right, 50, 100, 13, 13, 2, 0, false, 1);
+```
+
+When you used `st_entity_init()` to initialize the array, all the slots were set to open. When you use `st_entity_add()`, `st_entity_add_simple()`, or `st_entity_set()`, the slot that is changed is set to be closed. Due to this, it is recommended that `st_entity_set()` is only used for slots that *need* to be filled, such as the player's character, mandatory npcs and enemies, etc.
+
+# 12. Removing an Entity
+
+The upside to `st_entity_add()` and `st_entity_add_simple()` is that you don't need to keep track of which slots are full. The downside is that if all the slots are full, they will not create a new entity. To open slots of entities that are no longer needed, use `st_entity_remove()`.
+
+    st_entity_remove(st_ent ent[], int slot)
+
+Example:
+
+```C
+//adds an entity in slot 0
+st_entity_add_simple(Entities, totalEntities, Link_Overworld_Standing_Down, 50, 100, 13, 13, 2, 1);
+//adds an entity in slot 1
+st_entity_add_simple(Entities, totalEntities, Link_Overworld_Standing_Right, 120, 30, 13, 13, 2, 1);
+//adds an entity in slot 2
+st_entity_add_simple(Entities, totalEntities, Link_Overworld_Standing_Up, 300, 24, 13, 13, 2, 1);
+//removes the entity in slot 1
+st_entity_remove(Entities, 1);
+//adds an entity in slot 1
+st_entity_add_simple(Entities, totalEntities, Link_Overworld_Standing_Left, 120, 30, 13, 13, 2, 1);
+```
+
+Make sure you remove entities if they are no longer needed so you don't run out of slots!
