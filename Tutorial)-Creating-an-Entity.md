@@ -147,3 +147,7 @@ st_entity_add_simple(Entities, totalEntities, Link_Overworld_Standing_Left, 120,
 ```
 
 Make sure you remove entities if they are no longer needed so you don't run out of slots!
+
+## Navigation
+### [<--{Prev}----](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Rendering an Animation)
+### [----{Next}-->](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Rendering-an-Entity)
