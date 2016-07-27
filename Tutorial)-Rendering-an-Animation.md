@@ -91,4 +91,4 @@ st_animation_frame_set(st_anim anim, int frame)
 
 ## Navigation
 ### [<--{Prev}----](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-an-Animation)
-### ----{Next}-->
+### [----{Next}-->](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-an-Entity)
