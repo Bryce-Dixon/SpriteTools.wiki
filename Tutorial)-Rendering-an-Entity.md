@@ -33,3 +33,7 @@ sf2d_end_frame();
 ```
 
 Now, make sure one of your entities' `control` variable is set to a value that is player controlled and its speed is greater than 0 and test it on your 3DS. Your entity should move around with your inputs! Experiment with different speeds to find the one that works best.
+
+## Navigation
+### [<--{Prev}----](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-an-Entity)
+### [----{Next}-->](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-a-Camera)
