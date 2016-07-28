@@ -1,6 +1,9 @@
 # 17. Displaying Entities from the Viewpoint of a Camera
 
 Backtracking to `st_entity_render()`, we can replace that with either `st_entity_render_camera()` or `st_entity_camera_main()` to have our entities render based on our camera instead of in relation to 0,0.
+
+**Note**: Animations rendered are NOT affected by cameras! If you want to render a static animation while using a camera, use `st_entity_add_simple()` to create an entity for it.
+
 ```C
 //Renders all st_ents in relation to an st_cam
 void st_entity_render_camera(st_ent ent[], int total, st_cam cam)
@@ -72,3 +75,63 @@ sf2d_start_frame(GFX_TOP, NULL);
 st_entity_render_camera_main(Entities, totalEntities);
 sf2d_end_frame();
 ```
+
+# 19. Other Modifications to Cameras
+
+While you can always modify an `st_cam` directly, you can also use the following functions:
+
+```
+//changes what st_ent an st_cam is following
+void st_camera_follow(st_cam *pcam, st_ent *pent)
+//changes what st_ent an st_cam is following and moves it there
+void st_camera_follow_move(st_cam *pcam, st_ent *pent)
+//adds a float to an st_cam's rotation
+void st_camera_rotate(st_cam *pcam, float rot)
+//sets an st_cam's rotation to a float
+void st_camera_rotate_set(st_cam *pcam, float rot)
+//adds a float to an st_cam's zoom
+void st_camera_zoom(st_cam *pcam, float zoom)
+//sets an st_cam's zoom to a float
+void st_camera_zoom_set(st_cam *pcam, float zoom)
+```
+
+Example:
+
+```C
+//adds 0.1 to the camera's rotation
+Camera.rot += 0.1;
+//adds 0.1 to the camera's rotation, but will loop it back to 0 if it gets too high and loop it back to 2π if it gets too low
+st_camera_rotate(&Camera, 0.1);
+//sets the camera's zoom to be 200%
+Camera.zoom = 2.0;
+//sets the camera's zoom to be 200%
+st_camera_zoom_set(&Camera, 2.0);
+```
+
+# 20. Stripped Camera Rendering
+
+For certain circumstances, you want to ignore zoom or rotation of the camera, but want to store those values for later. While you can always make another `st_cam` or make some variables to temporarily store the values in, there are also alternative rendering functions you can use instead:
+
+```
+//Renders all st_ents in relation to an st_cam WITHOUT stretching
+void st_entity_render_camera_nostretch(st_ent ent[], int total, st_cam cam)
+
+//Renders all st_ents in relation to an st_cam WITHOUT rotation
+void st_entity_render_camera_norotation(st_ent ent[], int total, st_cam cam)
+
+//Renders all st_ents in relation to an st_cam WITHOUT stretching OR rotation
+void st_entity_render_camera_nostretch_norotation(st_ent ent[], int total, st_cam cam)
+
+//Renders all st_ents in relation to the main st_cam WITHOUT stretching
+void st_entity_render_camera_main_nostretch(st_ent ent[], int total)
+
+//Renders all st_ents in relation to the main st_cam WITHOUT rotation
+void st_entity_render_camera_main_norotation(st_ent ent[], int total)
+
+//Renders all st_ents in relation to the main WITHOUT stretching OR rotation
+void st_entity_render_camera_main_nostretch_norotation(st_ent ent[], int total)
+```
+
+## Navigation
+### [<--{Prev}----](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-a-Camera)
+### [----{Next}-->](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-a-Room)
