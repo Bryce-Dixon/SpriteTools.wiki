@@ -1,11 +1,12 @@
-Note: This is an outdated tutorial for version 1. Version 2 is currently being developed and it is highly recommended that you wait for that, but if you can't wait then you can go ahead and use what is listed here for information.
+# V2.0 Tutorial
+All the links below are to the tutorial pages for Spritetools 2.0 and beyond. If you are using an older version (ie: 1.1), it is highly recommended that you update to the latest release in the [ReadME](https://github.com/BtheDestroyer/SpriteTools#spritetools).
 
-# Tutorial
-### [1-3: Creating an Animation](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-an-Animation)
-### [4-8: Rendering an Animation](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Rendering-an-Animation)
-### [9-12: Creating an Entity](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-an-Entity)
-### [13-14: Rendering an Entity](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Rendering-an-Entity)
-### [15-16: Creating a Camera](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Creating-a-Camera)
-### [17-20: Rendering with a Camera](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-Rendering-with-a-Camera)
+### [1. Using the Debugger](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-1.-Using-the-Debugger)
+### [2. Getting Input](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-2.-Getting-Input)
+### [3. Spritesheets](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-3.-Spritesheets)
+### [4. Frames and Sprites](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-and-Sprites)
+### [5. Animations from Frames](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames)
+
+## [All Functions, datatypes, etc.](https://github.com/BtheDestroyer/SpriteTools/wiki/All-Functions,-datatypes,-etc.)
 
 # [Get the latest release](https://github.com/BtheDestroyer/SpriteTools/releases)
