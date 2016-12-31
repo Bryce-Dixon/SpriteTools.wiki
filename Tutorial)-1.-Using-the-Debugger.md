@@ -122,4 +122,58 @@ When your program loads, it should display "Hello world!" for 10 seconds and the
 
 # 1.4 Debugging and Variables
 
+Let's make some variables at the very top before `ST_Init()` and remove the `printf()`:
+
+```
+int linkX = 5;
+int linkY = 5;
+int second = 0;
+
+ST_Init();
+consoleInit(GFX_TOP, NULL);
+while (aptMainLoop())
+```
+
+Now we can put a `printf()` in our `while` loop: `printf("\x1b[%d;%dHL", linkX, linkY);`. The `%d`s take the `int`s that we gave it afterwards which allows us to move the cursor using variables when we're printing our character `L`. Now if we build and run the program it should print an `L` at the position 5, 5. The `second` will be used in a bit.
+
+The point of variables is that they can change, so let's use `ST_TimeRunning()` to move our character down 1 every second.
+
+```
+if (ST_TimeRunning() % 1000 <= 50 && !second)
+{
+  second = 1;
+  linkY++;
+  printf("\x1b[2J");
+}
+if (ST_TimeRunning() % 1000 > 50)
+  second = 0;
+```
+
+The `%` is called "mod" and it will return the remainder when the first number is divided by the second number. In this example, every 1000 ms, the remainder will be 0 and `linkY` will increase by 1, moving our character's position down by 1. Our `second` variable ensures that it can only increment once per second in case the loop runs multiple times in one ms. Finally, the `\x1b[2J` in the `printf()` clears the screen when our character moves.
+
+Now, if we `make` and run our program, our character should move down one line every second. However, it's moving right instead of down. It's time to use the debugger to see if our variables are getting set correctly. Move the `consoleInit()` inside the `while` loop and throw in a few lines right before and inside the `while` loop like this:
+
+```
+ST_DebugSetOn();
+ST_DebugAddVar("Link X",(void *)&linkX, INT);
+ST_DebugAddVar("Link Y",(void *)&linkY, INT);
+while (aptMainLoop())
+{
+  consoleInit(GFX_TOP, NULL);
+  /* ...Code... */
+  consoleInit(GFX_BOTTOM, NULL);
+  ST_DebugDisplay();
+}
+```
+
+The function `ST_DebugAddVar(char *name, void *varp, ST_PointerType datatype)` adds a variable to the debugger. `ST_DebugSetOn()` turns the debugger on as it's off by default and it needs to be on to be displayed. `ST_DebugDisplay()` will show the debugger on the currently selected screen which is why we need to `consoleInit()` the bottom screen first so it doesn't draw over the what we have already on the top screen.
+
+![Screens with debugger 1](https://puu.sh/t78a0/a886f07e4c.png)![Screens with debugger 2](https://puu.sh/t78ba/8d2e98608a.png)
+
+Well our variables are being set correctly, so our code must be wrong. Looking at our `printf()` that draws our character, it seems we switched `linkX` and `linkY`. Switching those should give us `printf("\x1b[%d;%dHL", linkY, linkX)` which should display correctly.
+
+![Finished screens 1](https://puu.sh/t786r/e3e7cc5acb.png)![Finished screens 2](https://puu.sh/t786I/9169620c7b.png)
+
+Now when we're ready for release, we can just remove the `ST_DebugSetOn()` when the application starts and all of the debug messages will go away.
+
 ### Nav: [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki) [(Next)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-2.-Getting-Input)
