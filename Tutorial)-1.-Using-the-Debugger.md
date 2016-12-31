@@ -42,7 +42,7 @@ Now create a new file and name it `main.c` like this:
 
 Next, open it in your text editor of choice and type in this code, then save:
 
-```
+```C
 #include <3ds.h>
 #include <spritetools.h>
 #include <stdio.h>
@@ -62,7 +62,7 @@ Now to ensure everything is set up correctly, let's build what we have by openin
 
 Let's add some code to our program so it actually does something now. First, we should initialize everything when the program starts and finish/clean it when the program ends with the functions `ST_Init()` and `ST_Fini()`. Your main should now look like this:
 
-```
+```C
 int main(void)
 {
   ST_Init();
@@ -74,14 +74,14 @@ int main(void)
 
 Now we can set the screen to print to and print text using the following in between `ST_Init()` and `ST_Fini()`:
 
-```
+```C
 consoleInit(GFX_TOP, NULL);
 printf("Hello world!");
 ```
 
 Next, we'll need to throw in a `while` loop so the program doesn't immediately close. Put the following code block after our `printf` before `ST_Fini()` to tell the program to run for 10 seconds (10000 ms) before closing:
 
-```
+```C
 while (aptMainLoop())
 {
   if (ST_TimeRunning() > 10000)
@@ -93,7 +93,7 @@ while (aptMainLoop())
 
 Now our full main.c file should look like this:
 
-```
+```C
 #include <3ds.h>
 #include <spritetools.h>
 #include <stdio.h>
@@ -124,7 +124,7 @@ When your program loads, it should display "Hello world!" for 10 seconds and the
 
 Let's make some variables at the very top before `ST_Init()` and remove the `printf()`:
 
-```
+```C
 int linkX = 5;
 int linkY = 5;
 int second = 0;
@@ -138,7 +138,7 @@ Now we can put a `printf()` in our `while` loop: `printf("\x1b[%d;%dHL", linkX, 
 
 The point of variables is that they can change, so let's use `ST_TimeRunning()` to move our character down 1 every second.
 
-```
+```C
 if (ST_TimeRunning() % 1000 <= 50 && !second)
 {
   second = 1;
@@ -153,7 +153,7 @@ The `%` is called "mod" and it will return the remainder when the first number i
 
 Now, if we `make` and run our program, our character should move down one line every second. However, it's moving right instead of down. It's time to use the debugger to see if our variables are getting set correctly. Move the `consoleInit()` inside the `while` loop and throw in a few lines right before and inside the `while` loop like this:
 
-```
+```C
 ST_DebugSetOn();
 ST_DebugAddVar("Link X",(void *)&linkX, INT);
 ST_DebugAddVar("Link Y",(void *)&linkY, INT);
@@ -174,6 +174,45 @@ Well our variables are being set correctly, so our code must be wrong. Looking a
 
 ![Finished screens 1](https://puu.sh/t786r/e3e7cc5acb.png)![Finished screens 2](https://puu.sh/t786I/9169620c7b.png)
 
-Now when we're ready for release, we can just remove the `ST_DebugSetOn()` when the application starts and all of the debug messages will go away.
+Now when we're ready for release, we can just remove the `ST_DebugSetOn()` when the application starts and all of the debug messages will go away. Your final code should look like this:
+
+```C
+#include <3ds.h>
+#include <spritetools.h>
+#include <stdio.h>
+
+int main(void)
+{
+  int linkX = 5;
+  int linkY = 5;
+  int second = 0;
+
+  ST_Init();
+  ST_DebugSetOn();
+  ST_DebugAddVar("Link X",(void *)&linkX, INT);
+  ST_DebugAddVar("Link Y",(void *)&linkY, INT);
+  while (aptMainLoop())
+  {
+    consoleInit(GFX_TOP, NULL);
+    if (ST_TimeRunning() % 1000 <= 50 && second == 0)
+    {
+      second = 1;
+      linkY++;
+      printf("\x1b[2J");
+    }
+    if (ST_TimeRunning() % 1000 > 50)
+      second = 0;
+
+    printf("\x1b[%d;%dHL", linkX, linkY);
+    if (ST_TimeRunning() > 10000)
+      break;
+    consoleInit(GFX_BOTTOM, NULL);
+    ST_DebugDisplay();
+  }
+  ST_Fini();
+  return 0;
+}
+
+```
 
 ### Nav: [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki) [(Next)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-2.-Getting-Input)
