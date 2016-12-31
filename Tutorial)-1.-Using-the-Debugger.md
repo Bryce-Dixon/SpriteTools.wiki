@@ -12,7 +12,7 @@ If one or more of them are not installed, download their code, extract the zip t
 
 # 1.1. Starting a New Project
 
-First thing's first, you should [download the latest release of SpriteTools](https://github.com/BtheDestroyer/SpriteTools/releases). Download the included `example.zip` and extract it to a folder. It should look something like this:
+First thing's first, you should [download the latest release of SpriteTools](https://github.com/BtheDestroyer/SpriteTools/releases). Download the included `example.zip` and extract it to a folder with no spaces in its path. Personally, I use `C:/3dshacking/PROGRAMNAME/` as my working folder. It should look something like this:
 
 ![Extracted example](https://puu.sh/t6ZWw/e5cea0bb74.png)
 
@@ -54,6 +54,72 @@ int main(void)
 
 ```
 
-This is the base of our program. Including `3ds.h` will
+This is the base of our program. Including `3ds.h` will give us access to some 3DS functions, datatypes, etc. through ctrulib. Including `spritetools.h` will give us access to all spritetools functions, datatypes, etc. Finally, including `stdio.h` will give us access to some basic input and output functions.
+
+Now to ensure everything is set up correctly, let's build what we have by opening a command window in our main folder (which contains the `Makefile`) and run the command `make`. The first time it may take a minute, but future builds will be much faster. If everything was successful, you should get an `.elf` file, an `.smdh` file, and a `.3dsx` file. If there's a problem, make sure you followed every step listed above.
+
+# 1.3. Printing to the Screen(s)
+
+Let's add some code to our program so it actually does something now. First, we should initialize everything when the program starts and finish/clean it when the program ends with the functions `ST_Init()` and `ST_Fini()`. Your main should now look like this:
+
+```
+int main(void)
+{
+  ST_Init();
+  
+  ST_Fini();
+  return 0;
+}
+```
+
+Now we can set the screen to print to and print text using the following in between `ST_Init()` and `ST_Fini()`:
+
+```
+consoleInit(GFX_TOP, NULL);
+printf("Hello world!");
+```
+
+Next, we'll need to throw in a `while` loop so the program doesn't immediately close. Put the following code block after our `printf` before `ST_Fini()` to tell the program to run for 10 seconds (10000 ms) before closing:
+
+```
+while (aptMainLoop())
+{
+  if (ST_TimeRunning() > 10000)
+    break;
+}
+```
+
+`ST_TimeRunning()` returns the time your program has been running in ms.
+
+Now our full main.c file should look like this:
+
+```
+#include <3ds.h>
+#include <spritetools.h>
+#include <stdio.h>
+
+int main(void)
+{
+  ST_Init();
+  consoleInit(GFX_TOP, NULL);
+  printf("Hello world!");
+  while (aptMainLoop())
+  {
+    if (ST_TimeRunning() > 10000)
+      break;
+  }
+  ST_Fini();
+  return 0;
+}
+
+```
+
+If you want to put your text in the middle of the screen, you can use `\x1b[y;xH` before text to move the cursor (where y is the `y` position in characters and `x` is the x position in characters) like this: `printf("\x1b[14;20HHello world!");`
+
+Now make your program and open the Homebrew Launcher on your 3DS (through any method) (Make sure that your 3DS and computer are both connected to the same network!). Now press Y on your 3DS to turn on the netloader and then run the following command on your computer (in the same window that just built your program): `3dslink PROGRAM.3dsx -a ADDRESS`. Replace `PROGRAM` with the name of your `.3dsx` file and `ADDRESS` with the ip of your 3DS. In my case, I'll be running `3dslink SpriteToolsTesting.3dsx -a 192.168.0.15`, but your command will probably differ. This may fail a few times. If it doesn't work for more than 60 seconds, restart your 3DS and ensure that it and your computer connected to the same network.
+
+When your program loads, it should display "Hello world!" for 10 seconds and then close.
+
+# 1.4 Debugging and Variables
 
 ### Nav: [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki) [(Next)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-2.-Getting-Input)
