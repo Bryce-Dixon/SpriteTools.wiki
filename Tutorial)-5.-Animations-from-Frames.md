@@ -2,7 +2,7 @@
 
 **Note:** This tutorial is specifically geared towards beginners who have little to no programming experience. Because of this, a lot of simple stuff will be explained. These explanations will become more scarce as the tutorial goes on as every section expects the reader to have read everything prior to it, so repetition is not needed.
 
-# 5.0 Animations and Frames
+# 5.0 Animation Frames vs Normal Frames
 
 TBA
 
