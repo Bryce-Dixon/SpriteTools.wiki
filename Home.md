@@ -4,7 +4,7 @@ All the links below are to the tutorial pages for Spritetools 2.0 and beyond. If
 ### [1. Using the Debugger](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-1.-Using-the-Debugger)
 ### [2. Getting Input](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-2.-Getting-Input)
 ### [3. Spritesheets](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-3.-Spritesheets)
-### [4. Frames and Sprites](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-and-Sprites)
+### [4. Frames from Spritesheets](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-from-Spritesheets)
 ### [5. Animations from Frames](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames)
 
 ### [All Functions, datatypes, etc.](https://github.com/BtheDestroyer/SpriteTools/wiki/All-Functions,-datatypes,-etc.)
