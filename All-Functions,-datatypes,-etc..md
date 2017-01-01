@@ -1,0 +1,41 @@
+### Table of Contents
+
+> Functions
+
+>> spritetools.h
+
+>> spritetools_debug.h
+
+>> spritetools_input.h
+
+>> spritetools_textcolors.h
+
+>> spritetools_spritesheet.h
+
+>> spritetools_render.h
+
+>> spritetools_splash.h
+
+>> spritetools_animation.h
+
+>> spritetools_time.h
+
+> Datatypes
+
+>> spritetools_debug.h
+
+>> spritetools_spritesheet.h
+
+>> spritetools_animation.h
+
+> Macros/Definitions
+
+>> spritetools_debug.h
+
+>> spritetools_spritesheet.h
+
+# Functions
+
+# Datatypes
+
+# Macros/Definitions
