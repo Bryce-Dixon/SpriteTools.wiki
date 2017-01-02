@@ -20,7 +20,7 @@
 
 >> spritetools_time.h
 
-> Datatypes
+> [Datatypes](#datatypes)
 
 >> spritetools_debug.h
 
@@ -28,7 +28,7 @@
 
 >> spritetools_animation.h
 
-> Macros/Definitions
+> [Macros/Definitions](#macros/definitions)
 
 >> spritetools_debug.h
 
