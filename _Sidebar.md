@@ -1,4 +1,4 @@
-### **Tutorial:**
+## **Tutorial:**
 
 New to SpriteTools? Start here!
 
