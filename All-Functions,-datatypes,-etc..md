@@ -26,7 +26,7 @@
 
 > [Datatypes](#datatypes)
 
->> [spritetools_debug.h](#spritetools_debugh-1
+>> [spritetools_debug.h](#spritetools_debugh-1)
 
 >> [spritetools_spritesheet.h](#spritetools_spritesheeth-1)
 
@@ -263,6 +263,475 @@ void ST_DebugButtonFormatted(void);
 void ST_DebugButtonFormattedAtPosition(int x, int y);
 ```
 
+## spritetools_input.h
+
+```C
+/* Enables the Accelerometer and Gyroscope at startup */
+/* Returns 1 on success and 0 on failure */
+int ST_InputInit(void);
+
+/* Scans Keys down, held, and up as well as circle and touch positions */
+/*   All values are stored in static variables */
+void ST_InputScan(void);
+
+/* Checks for if a button was just pressed. Requires ST_InputScan before it */
+/* Takes key value enum from ctrulib to check */
+/* Returns 1 if the button has just been pressed. 0 if not */
+int ST_InputButtonPressed(u32 key);
+
+/* Checks for if a button is being pressed. Requires ST_InputScan before it */
+/* Takes key value enum from ctrulib to check */
+/* Returns 1 if the button is currently down. 0 if not */
+int ST_InputButtonDown(u32 key);
+
+/* Checks for if a button was just released. Requires ST_InputScan before it */
+/* Takes key value enum from ctrulib to check */
+/* Returns 1 if the button was just released. 0 if not */
+int ST_InputButtonReleased(u32 key);
+
+/* Returns X position of touch. Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchX(void);
+
+/* Returns Y position of touch. Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchY(void);
+
+/* Returns X position of where the touch started. */
+/*   Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchOriginX(void);
+
+/* Returns Y position of where the touch started. */
+/*   Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchOriginY(void);
+
+/* Returns X difference between where the touch is and where it started. */
+/*   Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchDistanceX(void);
+
+/* Returns Y difference between where the touch is and where it started. */
+/*   Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchDistanceY(void);
+
+/* Returns distance between where the touch is and where it started. */
+/*   Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchDistance(void);
+
+/* Returns length of line drawn on touchscreen. */
+/*   Requires ST_InputScan before it */
+/* Returns -1 if the touch screen is currently not being touched */
+int ST_InputTouchLength(void);
+
+/* Returns X position of Circle Pad. Requires ST_InputScan before it */
+s16 ST_InputCirclePadX(void);
+
+/* Returns Y position of Circle Pad. Requires ST_InputScan before it */
+s16 ST_InputCirclePadY(void);
+
+/* Returns Accelerometer Vector. Requires ST_InputScan before it */
+accelVector ST_InputAccel(void);
+
+/* Returns x of Accelerometer Vector. Requires ST_InputScan before it */
+s16 ST_InputAccelX(void);
+
+/* Returns y of Accelerometer Vector. Requires ST_InputScan before it */
+s16 ST_InputAccelY(void);
+
+/* Returns z of Accelerometer Vector. Requires ST_InputScan before it */
+s16 ST_InputAccelZ(void);
+
+/* Returns Gyroscope's angular Rate. Requires ST_InputScan before it */
+angularRate ST_InputGyro(void);
+
+/* Returns x of Gyroscope's angular Rate. Requires ST_InputScan before it */
+s16 ST_InputGyroRoll(void);
+
+/* Returns y of Gyroscope's angular Rate. Requires ST_InputScan before it */
+s16 ST_InputGyroYaw(void);
+
+/* Returns z of Gyroscope's angular Rate. Requires ST_InputScan before it */
+s16 ST_InputGyroPitch(void);
+```
+
+## spritetools_textcolors.h
+
+### Standard Foreground Colors
+
+```C
+
+/* Sets foreground to black */
+void ST_TextBlackFore(void);
+
+/* Sets foreground to red */
+void ST_TextRedFore(void);
+
+/* Sets foreground to green */
+void ST_TextGreenFore(void);
+
+/* Sets foreground to yellow */
+void ST_TextYellowFore(void);
+
+/* Sets foreground to blue */
+void ST_TextBlueFore(void);
+
+/* Sets foreground to magenta */
+void ST_TextMagentaFore(void);
+
+/* Sets foreground to cyan */
+void ST_TextCyanFore(void);
+
+/* Sets foreground to white */
+void ST_TextWhiteFore(void);
+
+/* Sets foreground to the default color */
+void ST_TextDefaultFore(void);
+```
+
+### Standard Background Colors
+
+```C
+/* Sets background to black */
+void ST_TextBlackBack(void);
+
+/* Sets background to red */
+void ST_TextRedBack(void);
+
+/* Sets background to green */
+void ST_TextGreenBack(void);
+
+/* Sets background to yellow */
+void ST_TextYellowBack(void);
+
+/* Sets background to blue */
+void ST_TextBlueBack(void);
+
+/* Sets background to magenta */
+void ST_TextMagentaBack(void);
+
+/* Sets background to cyan */
+void ST_TextCyanBack(void);
+
+/* Sets background to white */
+void ST_TextWhiteBack(void);
+
+/* Sets background to the default color */
+void ST_TextDefaultBack(void);
+```
+
+### Effects
+
+```C
+/* Sets foreground to be a brighter shade */
+void ST_TextBright(void);
+
+/* Sets foreground to be a darker shade */
+void ST_TextDark(void);
+
+/* Sets foreground to be a standard shade */
+void ST_TextNoBright(void);
+
+/* Turns on underlining */
+void ST_TextUnderline(void);
+
+/* Turns off underlining */
+void ST_TextNoUnderline(void);
+
+/* Turns on inverted colors (background <-> foreground) */
+void ST_TextNegative(void);
+
+/* Turns off inverted colors (background <-> foreground) */
+void ST_TextPositive(void);
+
+/* Turns on strikethrough */
+void ST_TextStrikethrough(void);
+
+/* Turns off strikethrough */
+void ST_TextNoStrikethrough(void);
+
+/* Text with all default settings */
+void ST_TextDefault(void);
+```
+
+## spritetools_spritesheet.h
+
+```C
+/* Load spritesheet from image */
+/* Takes image */
+/* Returns pointer to st_spritesheet */
+st_spritesheet *ST_SpritesheetCreateSpritesheet(const unsigned char *pixel_data,
+    unsigned int width, unsigned int height);
+
+/* Free spritesheet */
+/* Takes st_spritesheet */
+void ST_SpritesheetFreeSpritesheet(st_spritesheet *spritesheet);
+```
+
+## spritetools_render.h
+
+### General Functions
+
+```C
+/* Inits rendering */
+/* Returns 1 on success and 0 on failure */
+int ST_RenderInit(void);
+
+/* Finishes rendering */
+int ST_RenderFini(void);
+
+/* Start frame */
+/* Takes screen (GFX_TOP or GFX_BOTTOM) */
+void ST_RenderStartFrame(gfxScreen_t screen);
+
+/* Ends rendering the current frame (for both screens) */
+void ST_RenderEndRender(void);
+
+/* Returns current screen */
+gfxScreen_t ST_RenderCurrentScreen(void);
+
+/* Returns current fps */
+float ST_RenderFPS(void);
+
+/* Sets background to given color */
+void ST_RenderSetBackground(u8 red, u8 green, u8 blue);
+
+/* Returns background color in the RGBA8 format */
+u32 ST_RenderGetBackground(void);
+```
+
+### Render Spritesheets
+
+```C
+/* Draw Spritesheet at Position */
+/* Takes spritesheet and x and y of position to render on screen */
+void ST_RenderSpritesheetPosition(st_spritesheet *spritesheet, int x, int y);
+
+/* Draw Spritesheet at 0,0 */
+/* Takes spritesheet */
+void ST_RenderSpritesheet(st_spritesheet *spritesheet);
+
+/* Draw Sprite in Spritesheet at Position */
+/* Takes spritesheet */
+/*   Takes x and y of the top left pixel of the sprite in the spritesheet */
+/*   Takes width and height of the sprite in the spritesheet */
+/*   Takes position to print the sprite on screen */
+void ST_RenderSpritePosition(st_spritesheet *spritesheet,
+  unsigned int xleft, unsigned int ytop,
+  unsigned int width, unsigned int height,
+  int x, int y);
+
+/* Draw Sprite in Spritesheet at 0,0 */
+/* Takes spritesheet */
+/*   Takes x and y of the top left pixel of the sprite in the spritesheet */
+/*   Takes width and height of the sprite in the spritesheet */
+void ST_RenderSprite(st_spritesheet *spritesheet,
+  unsigned int xleft, unsigned int ytop,
+  unsigned int width, unsigned int height);
+
+/* Draw Scaled Sprite in Spritesheet at Position */
+/* Takes spritesheet */
+/*   Takes x and y of the top left pixel of the sprite in the spritesheet */
+/*   Takes width and height of the sprite in the spritesheet */
+/*   Takes position to print the sprite on screen */
+/*   Takes value to scale by */
+void ST_RenderSpritePositionScale(st_spritesheet *spritesheet,
+  unsigned int xleft, unsigned int ytop,
+  unsigned int width, unsigned int height,
+  int x, int y,
+  double scale);
+
+/* Draw Rotated Sprite in Spritesheet at Position */
+/* Takes spritesheet */
+/*   Takes x and y of the top left pixel of the sprite in the spritesheet */
+/*   Takes width and height of the sprite in the spritesheet */
+/*   Takes position to print the sprite on screen */
+/*   Takes radian value to rotate by */
+void ST_RenderSpritePositionRotate(st_spritesheet *spritesheet,
+  unsigned int xleft, unsigned int ytop,
+  unsigned int width, unsigned int height,
+  int x, int y,
+  double rotate);
+
+/* Draw Scaled and Rotated Sprite in Spritesheet at Position */
+/* Takes spritesheet */
+/*   Takes x and y of the top left pixel of the sprite in the spritesheet */
+/*   Takes width and height of the sprite in the spritesheet */
+/*   Takes position to print the sprite on screen */
+/*   Takes value to scale by */
+/*   Takes value to rotate by */
+void ST_RenderSpritePositionScaleRotate(st_spritesheet *spritesheet,
+  unsigned int xleft, unsigned int ytop,
+  unsigned int width, unsigned int height,
+  int x, int y,
+  double scale,
+  double rotate);
+
+/* Draw Scaled, Rotated, and Blended Sprite in Spritesheet at Position */
+/* Takes spritesheet */
+/*   Takes x and y of the top left pixel of the sprite in the spritesheet */
+/*   Takes width and height of the sprite in the spritesheet */
+/*   Takes position to print the sprite on screen */
+/*   Takes value to scale by */
+/*   Takes value to rotate by */
+/*   Takes color to blend with (rgba8) */
+void ST_RenderSpriteAdvanced(st_spritesheet *spritesheet,
+  unsigned int xleft, unsigned int ytop,
+  unsigned int width, unsigned int height,
+  int x, int y,
+  double scale,
+  double rotate,
+  u8 red, u8 green, u8 blue, u8 alpha);
+```
+
+### Render Frames
+
+```C
+/* Draw frame at given position */
+/* Takes spritesheet and position at which to draw */
+void ST_RenderFramePosition(st_frame *frame, int x, int y);
+
+/* Draw scaled frame at given position */
+/* Takes spritesheet, position at which to draw and a scalar multiplier */
+void ST_RenderFrameScale(st_frame *frame, int x, int y, double scale);
+
+/* Draw rotated frame at given position */
+/* Takes spritesheet, position at which to draw and a rotation in radians */
+void ST_RenderFrameRotate(st_frame *frame, int x, int y, double rotate);
+
+/* Draw scaled, rotated, and blended frame at given position */
+/* Takes spritesheet and position at which to draw */
+/*   Takes scalar multiplier and rotation in radians */
+/*   Takes red, green, blue, and alpha of color to blend */
+void ST_RenderFramePositionAdvanced(st_frame *frame, int x, int y,
+  double scale, double rotate,
+  u8 red, u8 green, u8 blue, u8 alpha);
+```
+
+### Render Animations
+
+```C
+/* Draw the current frame of an animation at given position */
+/* Takes a pointer to an animation and a position */
+void ST_RenderAnimationCurrent(st_animation *animation, int x, int y);
+
+/* Draw the next frame of an animation at given position */
+/*   Also adds 1 to the current frame */
+/* Takes a pointer to an animation and a position */
+void ST_RenderAnimationNext(st_animation *animation, int x, int y);
+
+/* Draw the previous frame of an animation at given position */
+/*   Also subtracts 1 from the current frame */
+/* Takes a pointer to an animation and a position */
+void ST_RenderAnimationPrevious(st_animation *animation, int x, int y);
+
+/* Plays an animation at given position */
+/*   This also accounts for the animation's speed */
+/* Takes a pointer to an animation and a position */
+void ST_RenderAnimationPlay(st_animation *animation, int x, int y);
+
+/* The following functions also take a scalar multiplier, */
+/*   rotation in radians, and red, green, blue, and alpha of a */
+/*   color to blend with */
+
+
+void ST_RenderAnimationCurrentAdvanced(st_animation *animation, int x, int y,
+  double scale, double rotate,
+  u8 red, u8 green, u8 blue, u8 alpha);
+
+void ST_RenderAnimationNextAdvanced(st_animation *animation, int x, int y,
+  double scale, double rotate,
+  u8 red, u8 green, u8 blue, u8 alpha);
+
+void ST_RenderAnimationPreviousAdvanced(st_animation *animation, int x, int y,
+  double scale, double rotate,
+  u8 red, u8 green, u8 blue, u8 alpha);
+
+void ST_RenderAnimationPlayAdvanced(st_animation *animation, int x, int y,
+  double scale, double rotate,
+  u8 red, u8 green, u8 blue, u8 alpha);
+```
+
+## spritetools_splash.h
+
+```C
+/* Displays splashscreen */
+/* Takes time to display in ms */
+void ST_Splashscreen(u64 time);
+```
+
+## spritetools_animation.h
+
+### Frame Functions
+
+```C
+/* Returns a pointer to a frame */
+/*   Returns NULL if failed */
+/* Takes a pointer to a spritesheet */
+/*   Takes the position of the frame in the spritesheet */
+/*   Takes the dimensions of the frame */
+st_frame *ST_AnimationCreateFrame(st_spritesheet *spritesheet,
+  unsigned int xleft, unsigned int ytop,
+  unsigned int width, unsigned int height);
+
+/* Frees frame from memory */
+/* Takes a pointer to a frame */
+void ST_AnimationFreeFrame(st_frame *frame);
+```
+
+### Animation Functions
+
+```C
+/* Returns a pointer to an animation */
+/*   Returns NULL if failed */
+/* Takes speed of animation (in frames between each frame of animation) */
+/*   Takes frame to loop to when the animation has reached its end */
+/*   Takes length of animation in frames */
+/*   Takes a list of pointers to frames */
+st_animation *ST_AnimationCreateAnimation(s16 fpf, u16 loopFrame,
+  u16 length, ...);
+
+/* Frees an animation and all of its frames from memory */
+/* Takes a pointer to an animation */
+void ST_AnimationFreeAnimation(st_animation *animation);
+
+/* Sets the current frame of an animation */
+/* Takes a pointer to an animation and frame to go to */
+void ST_AnimationSetFrame(st_animation *animation, u16 frame);
+
+/* Adds 1 to the current frame of an animation. Wraps to 0 if needed */
+/* Takes a pointer to an animation */
+void ST_AnimationNextFrame(st_animation *animation);
+
+/* Subs 1 from the current frame of an animation */
+/*   Wraps to the last frame if needed */
+/* Takes a pointer to an animation */
+void ST_AnimationPreviousFrame(st_animation *animation);
+
+/* Sets the speed (fpf) of an animation */
+/* Takes a pointer to an animation and frame to go to */
+void ST_AnimationSetSpeed(st_animation *animation, s16 speed);
+```
+
+## spritetools_time.h
+
+```C
+/* Inits times */
+int ST_TimeInit(void);
+
+/* Returns time since program started in ms */
+u64 ST_TimeRunning(void);
+
+/* Returns time (since January 1st, 1990) when the program started in ms */
+u64 ST_TimeStarted(void);
+
+/* Returns time since January 1st, 1990 in ms */
+u64 ST_TimeOS(void);
+```
+
 # Datatypes
 
 ## spritetools_debug.h
@@ -299,4 +768,51 @@ typedef struct NamedPointer {
 } ST_NamedPointer;
 ```
 
+## spritetools_animation.h
+
+```C
+/* Frame of animation from a spritesheet */
+typedef struct {
+  st_spritesheet *spritesheet;
+  unsigned int xleft;
+  unsigned int ytop;
+  unsigned int width;
+  unsigned int height;
+} st_frame;
+
+/* Animation of frames */
+typedef struct {
+  s16 fpf; /* Number of frames to wait between each frame of animation */
+  u16 ftn; /* Counts number of frames between displayed frame */
+  u16 loopFrame; /* Frame to jump to when an animation loops */
+  u16 length; /* Number of frames in the animation */
+  st_frame **frames;
+  u16 currentFrame;
+} st_animation;
+```
+
 # Macros/Definitions
+
+## spritetools_debug.h
+
+```C
+/* Current version of SpriteTools */
+#define SPRITETOOLS_VERSION "Release 2.0"
+
+/* Maximum number of variables that can be debugged at once */
+#define ST_DEBUG_MAX_VAR 64
+```
+
+## spritetools_spritesheet.h
+
+```C
+/* Temporary define until this is split from sf2d */
+#define st_spritesheet sf2d_texture
+/* image structure */
+#define st_image struct {\
+  unsigned int width;\
+  unsigned int height;\
+  unsigned int bytes_per_pixel;\
+  unsigned char pixel_data[];\
+}
+```
