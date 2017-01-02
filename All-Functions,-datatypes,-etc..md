@@ -2,37 +2,41 @@
 
 > [Functions](#functions)
 
->> spritetools.h
+>> [spritetools.h](#spritetoolsh)
 
->> spritetools_debug.h
+>> [spritetools_debug.h](#spritetools_debugh)
 
->> spritetools_input.h
+>>> [General Debugging](#general-debugging)
 
->> spritetools_textcolors.h
+>>> [Button Debugging](#button-debugging)
 
->> spritetools_spritesheet.h
+>> [spritetools_input.h](#spritetools_inputh)
 
->> spritetools_render.h
+>> [spritetools_textcolors.h](#spritetools_textcolorsh)
 
->> spritetools_splash.h
+>> [spritetools_spritesheet.h](#spritetools_spritesheeth)
 
->> spritetools_animation.h
+>> [spritetools_render.h](#spritetools_renderh)
 
->> spritetools_time.h
+>> [spritetools_splash.h](#spritetools_splashh)
+
+>> [spritetools_animation.h](#spritetools_animationh)
+
+>> [spritetools_time.h](#spritetools_timeh)
 
 > [Datatypes](#datatypes)
 
->> spritetools_debug.h
+>> [spritetools_debug.h](#spritetools_debugh-1
 
->> spritetools_spritesheet.h
+>> [spritetools_spritesheet.h](#spritetools_spritesheeth-1)
 
->> spritetools_animation.h
+>> [spritetools_animation.h](#spritetools_animationh-1)
 
 > [Macros/Definitions](#macros/definitions)
 
->> spritetools_debug.h
+>> [spritetools_debug.h](#spritetools_debugh-2)
 
->> spritetools_spritesheet.h
+>> [spritetools_spritesheet.h](#spritetools_spritesheet-2)
 
 # Functions
 
