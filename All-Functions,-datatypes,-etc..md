@@ -28,15 +28,13 @@
 
 >> [spritetools_debug.h](#spritetools_debugh-1)
 
->> [spritetools_spritesheet.h](#spritetools_spritesheeth-1)
-
 >> [spritetools_animation.h](#spritetools_animationh-1)
 
 > [Macros/Definitions](#macros/definitions)
 
 >> [spritetools_debug.h](#spritetools_debugh-2)
 
->> [spritetools_spritesheet.h](#spritetools_spritesheet-2)
+>> [spritetools_spritesheet.h](#spritetools_spritesheeth-1)
 
 # Functions
 
