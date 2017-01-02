@@ -1,6 +1,6 @@
 ### Table of Contents
 
-> Functions
+> [Functions](#functions)
 
 >> spritetools.h
 
