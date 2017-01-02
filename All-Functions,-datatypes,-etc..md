@@ -14,13 +14,31 @@
 
 >> [spritetools_textcolors.h](#spritetools_textcolorsh)
 
+>>> [Standard Foreground Colors](#standard-foreground-colors)
+
+>>> [Standard Background Colors](#standard-background-colors)
+
+>>> [Effects](#effects)
+
 >> [spritetools_spritesheet.h](#spritetools_spritesheeth)
 
 >> [spritetools_render.h](#spritetools_renderh)
 
+>>> [General Functions](#general-functions)
+
+>>> [Render Spritesheets](#render-spritesheets)
+
+>>> [Render Frames](#render-frames)
+
+>>> [Render Animations](#render-animations)
+
 >> [spritetools_splash.h](#spritetools_splashh)
 
 >> [spritetools_animation.h](#spritetools_animationh)
+
+>>> [Frame Functions](#frame-functions)
+
+>>> [Animation Functions](#animation-functions)
 
 >> [spritetools_time.h](#spritetools_timeh)
 
