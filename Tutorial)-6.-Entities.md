@@ -58,4 +58,25 @@ int main(void)
 
 ```
 
+# 6.1. Creating an Entity
+
+First, we need to create an entity using the function `ST_EntityCreateEntity(s64 x, s64 y, u8 animCount)` and free it at the end of our program before freeing our spritesheet with the function `ST_EntityFreeEntity(st_entity *entity)`.
+
+```C
+int main(void)
+{
+  /* ...Code... */
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
+    link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+  st_entity *link_o_e = ST_EntityCreateEntity(50, 50, 8);
+  while (aptMainLoop())
+  {
+    /* ...Code... */
+  }
+  ST_EntityFreeEntity(link_o_e);
+  ST_SpritesheetFreeSpritesheet(link_o_s);
+  /* ...Code... */
+}
+```
+
 ### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
