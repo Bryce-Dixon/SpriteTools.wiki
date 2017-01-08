@@ -9,8 +9,6 @@ When you start this section of the tutorial, you should already know how to crea
 ```C
 #include <3ds.h>
 #include <spritetools.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 extern const st_image link_overworld;
 
