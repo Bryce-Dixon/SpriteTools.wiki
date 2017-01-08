@@ -12,7 +12,7 @@ If one or more of them are not installed, download their code, extract the zip t
 
 # 1.1. Starting a New Project
 
-First thing's first, you should [download the latest release of SpriteTools](https://github.com/BtheDestroyer/SpriteTools/releases). Download the included `example.zip` and extract it to a folder with no spaces in its path. Personally, I use `C:/3dshacking/PROGRAMNAME/` as my working folder. It should look something like this:
+First thing's first, you should [download the latest release of SpriteTools](https://github.com/BtheDestroyer/SpriteTools/releases). Download the included `example.X.zip` (`X` is the version so it will be something like `example.2.1.zip`) and extract it to a folder with no spaces in its path. Personally, I use `C:/3dshacking/PROGRAMNAME/` as my working folder. It should look something like this:
 
 ![Extracted example](https://puu.sh/t6ZWw/e5cea0bb74.png)
 
