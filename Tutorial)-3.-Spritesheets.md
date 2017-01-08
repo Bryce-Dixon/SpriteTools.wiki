@@ -8,6 +8,8 @@ For the rest of this tutorial, I will be using this image as my spritesheet:
 
 ![Link spritesheet](https://puu.sh/t7fD4/7735662ac8.png)
 
+**Note:** If your image is too small, there may be an issue when you try to use it (ie: crash your program). It is suggested that you use images at least 128x128 pixels in size.
+
 Before we can use an image as a spritesheet, we need to convert it into a C file. To do this, open your image using the program [Gimp](https://www.gimp.org/downloads/) and click `File`>`Export As...` and change the extension to a `.c` file using the settings shown below. It's recommended that the file name and the prefixed name are the same and required that they both contain no spaces.
 
 ![Gimp Export](https://puu.sh/t7bAO/6fa1c3f5c3.png)
