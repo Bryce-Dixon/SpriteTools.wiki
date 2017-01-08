@@ -1,4 +1,4 @@
-### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-from-Spritesheets) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
+### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-from-Spritesheets) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki) [(Next)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-6.-Entities)
 
 **Note:** This tutorial is specifically geared towards beginners who have little to no programming experience. Because of this, a lot of simple stuff will be explained. These explanations will become more scarce as the tutorial goes on as every section expects the reader to have read everything prior to it, so repetition is not needed.
 
@@ -114,4 +114,4 @@ Each of the functions in the previous section also has an "Advanced" variant whi
 | `blue` | 0xFF (255) |
 | `alpha` | 0xFF (255) |
 
-### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-from-Spritesheets) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
+### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-from-Spritesheets) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki) [(Next)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-6.-Entities)
