@@ -4,7 +4,7 @@
 
 # 1.0. Before You Start
 
-Make sure you have devkitPro and devkitARM installed. If you do not, download and install it here
+Make sure you have devkitPro and devkitARM installed. If you do not, download and install it [here](http://devkitpro.org/viewtopic.php?f=13&t=8542&sid=1c046b27eaee3861211084f2511b3d67)
 
 Make sure you have the following things installed: [ctrulib](https://github.com/smealum/ctrulib), [citro3d](https://github.com/fincs/citro3d), [sf2d](https://github.com/xerpi/sf2dlib) (sf2d will eventually not be needed, but for now it is)
 
