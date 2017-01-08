@@ -172,6 +172,8 @@ Now that we've got our entity made and all of our animations loaded into it, let
 To make things easier, we can also use the entity's direction value which can be any of the 8 cardinal directions (ie: "north", "south east", "west", etc.) and a `char *tempstr` to handle which animation is to be played. We will also need to `#include <stdio.h>` to use `sprintf()` and to `#include <stdlib.h>` to allocate our `tempstr`. Here's the code being used:
 
 ```C
+#include <3ds.h>
+#include <spritetools.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -216,5 +218,30 @@ int main(void)
 ```
 
 An important note about entity rendering is that an animation will always be rendered (as long as there is at least 1 animation in the entity). If the entity is told to render an animation that doesn't exist, it will instead keep the current animation and the function being used (`ST_EntitySetAnimationName(st_entity *entity, char *name)` or `ST_EntitySetAnimationId(st_entity *entity, u8 id)`) will return 0. For example, if we tried to use `ST_EntitySetAnimationName(link_o_e, "attack")` in the above example, then the function would return 0 and the animation would not change.
+
+# 6.3. Entity Flags
+
+There are plenty of times when you just want to store true/false values, especially when it comes to selecting animations. This is where flags come in. Each entity can have up to 32 flags set to either on (1) or off (0) using the functions `ST_EntityFlagOn(st_entity *entity, u8 flag)`, `ST_EntityFlagOff(st_entity *entity, u8 flag)`, and `ST_EntityFlagToggle(st_entity *entity, u8 flag)` and can be called with the function `ST_EntityFlagGet(st_entity *entity, u8 flag)`. In this example, we'll use flag 0 for choosing the walking/standing animations. The following code turns the flag off if any direction is being held, on if all are currently released, and sets the `tempstr` depending on its value.
+
+```C
+while (aptMainLoop())
+{
+  /* ...Code... */
+  if (!ST_InputButtonDown(KEY_DDOWN) && !ST_InputButtonDown(KEY_DUP) &&
+    !ST_InputButtonDown(KEY_DRIGHT) && !ST_InputButtonDown(KEY_DLEFT))
+    ST_EntityFlagOff(link_o_e, 0);
+  else
+    ST_EntityFlagOn(link_o_e, 0);
+
+  if (ST_EntityFlagGet(link_o_e, 0))
+    sprintf(tempstr, "walking %s", link_o_e->dir);
+  else
+    sprintf(tempstr, "standing %s", link_o_e->dir);\
+
+  ST_EntitySetAnimationName(link_o_e, tempstr);
+  ST_RenderEntity(link_o_e);
+  /* ...Code... */
+}
+```
 
 ### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
