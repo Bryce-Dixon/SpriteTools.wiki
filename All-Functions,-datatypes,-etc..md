@@ -1030,6 +1030,29 @@ typedef struct {
 } st_animation;
 ```
 
+## spritetools_entity.h
+
+```C
+/* Entity with a ton of rendering info */
+typedef struct {
+  st_animation **animations;
+  char **names;
+  char *dir;
+  s64 xpos;
+  s64 ypos;
+  double scale;
+  double rotation;
+  u32 flags;
+  u8 animationCount;
+  u8 totalAnims;
+  u8 currentAnim;
+  u8 red;
+  u8 green;
+  u8 blue;
+  u8 alpha;
+} st_entity;
+```
+
 # Macros/Definitions
 
 ## spritetools_debug.h
@@ -1054,27 +1077,4 @@ typedef struct {
   unsigned int bytes_per_pixel;\
   unsigned char pixel_data[];\
 }
-```
-
-## spritetools_entity.h
-
-```C
-/* Entity with a ton of rendering info */
-typedef struct {
-  st_animation **animations;
-  char **names;
-  char *dir;
-  s64 xpos;
-  s64 ypos;
-  double scale;
-  double rotation;
-  u32 flags;
-  u8 animationCount;
-  u8 totalAnims;
-  u8 currentAnim;
-  u8 red;
-  u8 green;
-  u8 blue;
-  u8 alpha;
-} st_entity;
 ```
