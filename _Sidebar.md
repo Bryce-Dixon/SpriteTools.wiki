@@ -11,3 +11,5 @@ New to SpriteTools? Start here!
 [4. Frames from Spritesheets](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-from-Spritesheets)
 
 [5. Animations from Frames](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames)
+
+[6. Entities](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-6.-Entities)
