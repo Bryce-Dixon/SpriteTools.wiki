@@ -169,40 +169,49 @@ ST_SpritesheetFreeSpritesheet(link_o_s);
 
 Now that we've got our entity made and all of our animations loaded into it, let's render it to the screen. Two major upsides to using entities over manually rendering animations are that only one animation of an entity can be rendered at a time and the function to render the animation is much shorter. Before we can render an entity, we have to also select the animation to be rendered using `ST_EntitySetAnimationName(st_entity *entity, char *name)` where `name` is the `name` given when the animation was added to the entity or `ST_EntitySetAnimationId(st_entity *entity, u8 id)` where `id` is the index of the animation in the order that the animations were added starting from 0. For example, in the above code, we could use `ST_EntitySetAnimationName(link_o_e, "walking south")` or `ST_EntitySetAnimationId(link_o_e, 4)` to render the animation for walking south.
 
-To make things easier, we can also use the entity's direction value which can be any of the 8 cardinal directions (ie: "north", "south east", "west", etc.) and a `char *tempstr` to handle which animation is to be played. We will also need to `#include <stdio.h>` to use `sprintf()`. Here's the code being used:
+To make things easier, we can also use the entity's direction value which can be any of the 8 cardinal directions (ie: "north", "south east", "west", etc.) and a `char *tempstr` to handle which animation is to be played. We will also need to `#include <stdio.h>` to use `sprintf()` and to `#include <stdlib.h>` to allocate our `tempstr`. Here's the code being used:
 
 ```C
-while (aptMainLoop())
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
 {
-  ST_RenderStartFrame(GFX_TOP);
-  ST_InputScan();
-  if (ST_InputButtonDown(KEY_DLEFT))
-  {
-    ST_EntityModifyXPosition(link_o_e, -1);
-    ST_EntitySetDirection(link_o_e, "west");
-  }
-  if (ST_InputButtonDown(KEY_DRIGHT))
-  {
-    ST_EntityModifyXPosition(link_o_e, 1);
-    ST_EntitySetDirection(link_o_e, "east");
-  }
-  if (ST_InputButtonDown(KEY_DUP))
-  {
-    ST_EntityModifyYPosition(link_o_e, -1);
-    ST_EntitySetDirection(link_o_e, "north");
-  }
-  if (ST_InputButtonDown(KEY_DDOWN))
-  {
-    ST_EntityModifyYPosition(link_o_e, 1);
-    ST_EntitySetDirection(link_o_e, "south");
-  }
-  sprintf(tempstr, "standing %s", link_o_e->dir);
-  ST_EntitySetAnimationName(link_o_e, tempstr);
-  ST_RenderEntity(link_o_e);
-
+  char *tempstr = calloc(sizeof(char), 128);
   /* ...Code... */
+  while (aptMainLoop())
+  {
+    ST_RenderStartFrame(GFX_TOP);
+    ST_InputScan();
+    if (ST_InputButtonDown(KEY_DLEFT))
+    {
+      ST_EntityModifyXPosition(link_o_e, -1);
+      ST_EntitySetDirection(link_o_e, "west");
+    }
+    if (ST_InputButtonDown(KEY_DRIGHT))
+    {
+      ST_EntityModifyXPosition(link_o_e, 1);
+      ST_EntitySetDirection(link_o_e, "east");
+    }
+    if (ST_InputButtonDown(KEY_DUP))
+    {
+      ST_EntityModifyYPosition(link_o_e, -1);
+      ST_EntitySetDirection(link_o_e, "north");
+    }
+    if (ST_InputButtonDown(KEY_DDOWN))
+    {
+      ST_EntityModifyYPosition(link_o_e, 1);
+      ST_EntitySetDirection(link_o_e, "south");
+    }
+    sprintf(tempstr, "standing %s", link_o_e->dir);
+    ST_EntitySetAnimationName(link_o_e, tempstr);
+    ST_RenderEntity(link_o_e);
 
-  ST_RenderEndRender();
+    /* ...Code... */
+
+    ST_RenderEndRender();
+  }
+  /* ...Code... */
 }
 ```
 
