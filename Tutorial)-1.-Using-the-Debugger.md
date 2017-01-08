@@ -8,7 +8,7 @@ Make sure you have devkitPro and devkitARM installed. If you do not, download an
 
 Make sure you have the following things installed: [ctrulib](https://github.com/smealum/ctrulib), [citro3d](https://github.com/fincs/citro3d), [sf2d](https://github.com/xerpi/sf2dlib) (sf2d will eventually not be needed, but for now it is)
 
-If one or more of them are not installed, download their code, extract the zip to a folder, open a command prompt in that folder (on Windows: hold shift, right click, click "Open command window here") and then type `make install`
+If one or more of them are not installed, download their code, extract the zip to a folder, open a command prompt in that folder (on Windows: hold shift, right click, click "Open command window here") and then type `make install`. If you get an error regarding "no rule for install" or something similar, make sure you `cd` into the folder with the library's makefile. For example, ctrulib has its makefile in the folder `libctru`.
 
 # 1.1. Starting a New Project
 
