@@ -1,5 +1,5 @@
-# V2.0 Tutorial
-All the links below are to the tutorial pages for SpriteTools 2.0 and beyond. If you are using an older version (ie: 1.1), it is highly recommended that you update to the latest release in the [ReadME](https://github.com/BtheDestroyer/SpriteTools#spritetools).
+# V2.1 Tutorial
+All the links below are to the tutorial pages for SpriteTools 2.1 and beyond. If you are using an older version (ie: 1.1), it is highly recommended that you update to the latest release in the [ReadME](https://github.com/BtheDestroyer/SpriteTools#spritetools).
 
 ### [1. Using the Debugger](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-1.-Using-the-Debugger)
 ### [2. Getting Input](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-2.-Getting-Input)
