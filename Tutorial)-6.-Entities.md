@@ -169,7 +169,7 @@ ST_SpritesheetFreeSpritesheet(link_o_s);
 
 Now that we've got our entity made and all of our animations loaded into it, let's render it to the screen. Two major upsides to using entities over manually rendering animations are that only one animation of an entity can be rendered at a time and the function to render the animation is much shorter. Before we can render an entity, we have to also select the animation to be rendered using `ST_EntitySetAnimationName(st_entity *entity, char *name)` where `name` is the `name` given when the animation was added to the entity or `ST_EntitySetAnimationId(st_entity *entity, u8 id)` where `id` is the index of the animation in the order that the animations were added starting from 0. For example, in the above code, we could use `ST_EntitySetAnimationName(link_o_e, "walking south")` or `ST_EntitySetAnimationId(link_o_e, 4)` to render the animation for walking south.
 
-To make things easier, we can also use the entity's direction value which can be any of the 8 cardinal directions (ie: "north", "south east", "west", etc.) and a `char *tempstr` to handle which animation is to be played. We will also need to `#include <stdio.h>` to use `sprintf()` and to `#include <stdlib.h>` to allocate our `tempstr`. Here's the code being used:
+To make things easier, we can also use the entity's direction value which can be any of the 8 cardinal directions (ie: "north", "south east", "west", etc.) and a `char *tempstr` to handle which animation is to be played. We will also need to `#include <stdio.h>` to use `sprintf()` and to `#include <stdlib.h>` to allocate our `tempstr`. We will also use `ST_EntityModifyXPosition(st_entity *entity, s64 x)` and `ST_EntityModifyYPosition(st_entity *entity, s64 y)` to move our entity around. Here's the code being used:
 
 ```C
 #include <3ds.h>
@@ -243,5 +243,46 @@ while (aptMainLoop())
   /* ...Code... */
 }
 ```
+
+# 6.4. Advanced Entity Rendering
+
+You can also use the following functions to modify how an entity is rendered:
+
+| Function | Description |
+|---|---|
+| `ST_EntitySetXPosition(st_entity *entity, s64 x)` | Sets the entity's X position to the given value |
+| `ST_EntitySetYPosition(st_entity *entity, s64 y)` | Sets the entity's Y position to the given value |
+| `ST_EntitySetPosition(st_entity *entity, s64 x, s64 y)` | Sets the entity's position to the given values |
+| `ST_EntitySetScale(st_entity *entity, double scale)` | Sets the entity's scale to the given value |
+| `ST_EntitySetRotation(st_entity *entity, double rotation)` | Sets the entity's rotation to the given value |
+| `ST_EntitySetRed(st_entity *entity, u8 red)` | Sets the red of an entity's blending color |
+| `ST_EntitySetGreen(st_entity *entity, u8 green)` | Sets the green of an entity's blending color |
+| `ST_EntitySetBlue(st_entity *entity, u8 blue)` | Sets the blue of an entity's blending color |
+| `ST_EntitySetAlpha(st_entity *entity, u8 alpha)` | Sets the alpha of an entity's blending color |
+| `ST_EntitySetColor(st_entity *entity, u8 red, u8 green, u8 blue, u8 alpha)` | Sets the values of an entity's blending color |
+| `ST_EntitySetDirection(st_entity *entity, char *dir)` | Sets the entity's direction by name ie: "west", "south", "north east" |
+| `ST_EntitySetDirectionId(st_entity *entity, u8 dir)` | Sets the entity's direction by id ie: 0 for "east", 3 for "south west", 6 for "north" |
+| `ST_EntitySetAnimationName(st_entity *entity, char *name)` | Sets the entity's current animation by name (if the animation exists) |
+| `ST_EntitySetAnimationId(st_entity *entity, u8 id)` | Sets the entity's current animation by id (if the animation exists) |
+
+| Function | Description |
+|---|---|
+| `ST_EntityModifyXPosition(st_entity *entity, s64 x)` | Adds the given value to the entity's x position |
+| `ST_EntityModifyYPosition(st_entity *entity, s64 y)` | Adds the given value to the entity's y position |
+| `ST_EntityModifyPosition(st_entity *entity, s64 x, s64 y)` | Adds the given values to the entity's position values |
+| `ST_EntityModifyScale(st_entity *entity, double scale)` | Adds the given value to the entity's scale |
+| `ST_EntityModifyRotation(st_entity *entity, double rotation)` | Adds the given value to the entity's rotation |
+| `ST_EntityModifyRotationNoWrap(st_entity *entity, double rotation)` | Same as above, but will not wrap past 0 or 2*pi |
+| `ST_EntityModifyRed(st_entity *entity, u8 red)` | Adds the given value to the red of an entity's blending color |
+| `ST_EntityModifyRedNoWrap(st_entity *entity, u8 red)` | Same as above, but will not wrap past 0 or 255 |
+| `ST_EntityModifyGreen(st_entity *entity, u8 green)` | Adds the given value to the green of an entity's blending color |
+| `ST_EntityModifyGreenNoWrap(st_entity *entity, u8 green)` | Same as above, but will not wrap past 0 or 255 |
+| `ST_EntityModifyBlue(st_entity *entity, u8 blue)` | Adds the given value to the blue of an entity's blending color |
+| `ST_EntityModifyBlueNoWrap(st_entity *entity, u8 blue)` | Same as above, but will not wrap past 0 or 255 |
+| `ST_EntityModifyAlpha(st_entity *entity, u8 alpha)` | Adds the given value to the alpha of an entity's blending color |
+| `ST_EntityModifyAlphaNoWrap(st_entity *entity, u8 alpha)` | Same as above, but will not wrap past 0 or 255 |
+| `ST_EntityModifyColor(st_entity *entity, u8 red, u8 green, u8 blue, u8 alpha)` | Adds the given values to the values of an entity's blending color |
+| `ST_EntityModifyColorNoWrap(st_entity *entity, u8 red, u8 green, u8 blue, u8 alpha)` | Same as above, but will not wrap past 0 or 255 |
+| `ST_EntityModifyDirection(st_entity *entity, s8 dir)` | Modifies the entity's direction by the given value. Positive turns right, negative turns left |
 
 ### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
