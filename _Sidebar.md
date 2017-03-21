@@ -13,3 +13,5 @@ New to SpriteTools? Start here!
 [5. Animations from Frames](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames)
 
 [6. Entities](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-6.-Entities)
+
+[7. Cameras](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-7.-Cameras)
