@@ -243,4 +243,4 @@ You can also use the following functions to modify how an entity is rendered:
 | `ST_EntityModifyColorNoWrap(st_entity *entity, u8 red, u8 green, u8 blue, u8 alpha)` | Same as above, but will not wrap past 0 or 255 |
 | `ST_EntityModifyDirection(st_entity *entity, s8 dir)` | Modifies the entity's direction by the given value. Positive turns right, negative turns left |
 
-### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
+### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-6.-Entities) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
