@@ -2,7 +2,7 @@
 
 **Note:** This tutorial is specifically geared towards beginners who have little to no programming experience. Because of this, a lot of simple stuff will be explained. These explanations will become more scarce as the tutorial goes on as every section expects the reader to have read everything prior to it, so repetition is not needed.
 
-# 3.0. Converting an Image
+# 3.0. Importing an Image
 
 For the rest of this tutorial, I will be using this image as my spritesheet:
 
@@ -10,15 +10,38 @@ For the rest of this tutorial, I will be using this image as my spritesheet:
 
 **Note:** If your image is too small, there may be an issue when you try to use it (ie: crash your program). It is suggested that you use images at least 128x128 pixels in size.
 
-**Note:** I would suggest you give your individual frames in your spritesheet a 1 pixel square border between them as right now, images with odd dimensions (ie: 13x9) will have their sizes rounded up to the nearest round number (ie: 14x10).
+**Note:** I would suggest you give your individual frames in your spritesheet a 1 pixel border on each side them as right now, images with odd dimensions (ie: 13x9) will have their sizes rounded up to the nearest round number (ie: 14x10).
 
-Before we can use an image as a spritesheet, we need to convert it into a C file. To do this, open your image using the program [Gimp](https://www.gimp.org/downloads/) and click `File`>`Export As...` and change the extension to a `.c` file using the settings shown below. It's recommended that the file name and the prefixed name are the same and required that they both contain no spaces.
+Place your images in the `/data/` folder as `png`s, `jpeg`s, or `bmp`s. Now we can load those images into our program as shown below:
+
+```C
+#include <3ds.h>
+#include <spritetools.h>
+#include <link_overworld_png.h>
+
+int main(void)
+{
+  ST_Init();
+
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
+
+  ST_Fini();
+  return 0;
+}
+```
+
+This is the method that will be used in the rest of the tutorial. If you prefer the traditional SF2D method of loading from a C file, follow step 3.1 below.
+
+# 3.1 Alternative: Converting to Use with SF2D
+
+Before we can use an image as a spritesheet with sf2d, we need to convert it into a C file. To do this, open your image using the program [Gimp](https://www.gimp.org/downloads/) and click `File`>`Export As...` and change the extension to a `.c` file using the settings shown below. It's recommended that the file name and the prefixed name are the same and required that they both contain no spaces.
 
 ![Gimp Export](https://puu.sh/t7bAO/6fa1c3f5c3.png)
 
 Now open your new c file using a text editor and remove the `static` from the first line of code.
 
 Before:
+
   ```C
   static const struct {
     unsigned int 	 width;
@@ -29,6 +52,7 @@ Before:
   ```
 
 After:
+
   ```C
   const struct {
     unsigned int 	 width;
@@ -38,9 +62,33 @@ After:
   } link_overworld = {
   ```
 
-Now save the file and place it in `/source/spritesheets/` in your project's folder.
+Now save the file and place it in `/source/spritesheets/` in your project's folder. We can load it into a spritesheet with the line `extern const st_image IMAGE;` before our `main` function (change `IMAGE` to whatever the prefix name is from 3.0).
 
-# 3.1. Rendering a Spritesheet
+```C
+extern const st_image link_overworld;
+
+int main(void)
+```
+
+Now we can take this image and make a spritesheet using the function `ST_SpritesheetCreateSpritesheet(const unsigned char *pixel_data, unsigned int width, unsigned int height)`. It's important to know that this returns a pointer to an allocated section of memory, meaning your spritesheets must be freed before you finish SpriteTools using `ST_SpritesheetFreeSpritesheet(st_spritesheet *spritesheet)`
+
+```C
+int main(void)
+{
+  /* ...Code... */
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+
+  while (aptMainLoop())
+  {
+    /* ...Code... */
+  }
+  ST_SpritesheetFreeSpritesheet(link_o_s);
+  ST_Fini();
+  return 0;
+}
+```
+
+# 3.2. Rendering a Spritesheet
 
 To use sprites in our program, we'll need to remove everything that prints to the top screen. To make this easier, here's what your program should look like when you start:
 
@@ -81,34 +129,16 @@ int main(void)
 }
 
 ```
+First, we'll include our image file. In my case, I'm using `link_overworld.png` in the `/data/` folder.
 
-Now that we've got our program set up, we can open our spritesheet with the line `extern const st_image IMAGE;` before our `main` function (change `IMAGE` to whatever the prefix name is from 3.0).
-
-```C
-extern const st_image link_overworld;
-
-int main(void)
-```
-
-Now we can take this image and make a spritesheet using the function `ST_SpritesheetCreateSpritesheet(const unsigned char *pixel_data, unsigned int width, unsigned int height)`. It's important to know that this returns a pointer to an allocated section of memory, meaning your spritesheets must be freed before you finish SpriteTools using `ST_SpritesheetFreeSpritesheet(st_spritesheet *spritesheet)`
 
 ```C
-extern const st_image link_overworld;
+#include <3ds.h>
+#include <spritetools.h>
+#include <stdio.h>
+#include <link_overworld_png.h>
 
 int main(void)
-{
-  /* ...Code... */
-  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-    link_overworld.pixel_data, link_overworld.width, link_overworld.height);
-
-  while (aptMainLoop())
-  {
-    /* ...Code... */
-  }
-  ST_SpritesheetFreeSpritesheet(link_o_s);
-  ST_Fini();
-  return 0;
-}
 ```
 
 Now let's start and end the frame in the `while` loop using `ST_RenderStartFrame(gfxScreen_t screen)` and `ST_RenderEndRender()`.
@@ -137,13 +167,13 @@ Between these, we can now render some sprites in our spritesheet between these t
 
 To keep it simple, I'll use `ST_RenderSpritePosition(link_o_s, 4, 2, 18, 24, linkX, linkY);` to draw the frame of Link standing south at the given position.
 
-# 3.2. Changing the background
+# 3.3. Changing the background
 
 Let's also change the background using `ST_RenderSetBackground(u8 red, u8 green, u8 blue)` before the `while` loop. My background will be a grass color `#82E111` so my line is `ST_RenderSetBackground(0x82, 0xE1, 0x11);`.
 
 If you wanted to get the background in an RGBA8 format, you can use the function `ST_RenderGetBackground()` which returns a u64.
 
-# 3.3 Splashscreen
+# 3.4. Splashscreen
 
 Finally, we can throw in a "Made with SpriteTools" splashscreen after initializing using `ST_Splashscreen(u64 time)` It takes 510 ms for the splashscreen to fade in and out, so I'll use 2510 as my time so it fades in, displays for 2 seconds, then fades out.
 
@@ -153,8 +183,7 @@ Our final `main.c` file should look like this:
 #include <3ds.h>
 #include <spritetools.h>
 #include <stdio.h>
-
-extern const st_image link_overworld;
+#include <link_overworld_png.h>
 
 int main(void)
 {
@@ -168,8 +197,7 @@ int main(void)
   ST_DebugAddVar("Link Y",(void *)&linkY, INT);
   consoleInit(GFX_BOTTOM, NULL);
 
-  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-    link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 
   ST_RenderSetBackground(0x82, 0xE1, 0x11);
 

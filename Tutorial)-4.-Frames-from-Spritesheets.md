@@ -12,8 +12,7 @@ The code you should have when you start this section of the tutorial should be t
 #include <3ds.h>
 #include <spritetools.h>
 #include <stdio.h>
-
-extern const st_image link_overworld;
+#include <link_overworld_png.h>
 
 int main(void)
 {
@@ -27,8 +26,7 @@ int main(void)
   ST_DebugAddVar("Link Y",(void *)&linkY, INT);
   consoleInit(GFX_BOTTOM, NULL);
 
-  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-    link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 
   ST_RenderSetBackground(0x82, 0xE1, 0x11);
 
@@ -66,8 +64,7 @@ Before the while loop, we'll make a frame of animation using our spritesheet wit
 
 ```C
 /* ...Code... */
-st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-  link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 
 st_frame *link_o_standing_s = ST_AnimationCreateFrame(link_o_s, 4, 2, 18, 24);
 /* ...Code... */
@@ -94,8 +91,7 @@ Now that we have a frame made, we can render it using one of the following funct
 ```C
 int linkX = 50;
 int linkY = 50;
-st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-  link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 st_frame *link_o_standing_s = ST_AnimationCreateFrame(link_o_s, 4, 2, 18, 24);
 while (aptMainLoop())
 {

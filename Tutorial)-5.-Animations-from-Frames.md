@@ -10,8 +10,7 @@ In the last part of the tutorial, we made variables to store our frames' pointer
 #include <3ds.h>
 #include <spritetools.h>
 #include <stdio.h>
-
-extern const st_image link_overworld;
+#include <link_overworld_png.h>
 
 int main(void)
 {
@@ -25,8 +24,7 @@ int main(void)
   ST_DebugAddVar("Link Y",(void *)&linkY, INT);
   consoleInit(GFX_BOTTOM, NULL);
 
-  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-    link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 
   ST_RenderSetBackground(0x82, 0xE1, 0x11);
 
@@ -62,8 +60,7 @@ int main(void)
 You can make an animation using the function `ST_AnimationCreateAnimation(s16 fpf, u16 loopFrame, u16 length, ...)` which returns a pointer to an animation. The `...` means you can enter as many pointers to frames as you need, although for it to work correctly, the number of frames must match the `length` entered. Make sure you also free your animation at the end of your program with `ST_AnimationFreeAnimation(st_animation *animation)`. Here's an example:
 
 ```C
-st_spritesheet *link_overworld_s = ST_SpritesheetCreateSpritesheet(
-  link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+st_spritesheet *link_overworld_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 
 st_animation *link_o_walk_down = ST_AnimationCreateAnimation(3, 0, 10,
   ST_AnimationCreateFrame(link_overworld_s, 30, 2, 18, 24),

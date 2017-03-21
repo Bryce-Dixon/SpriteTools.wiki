@@ -6,13 +6,11 @@
 
 Make sure you have devkitPro and devkitARM installed. If you do not, download and install it [here](http://devkitpro.org/viewtopic.php?f=13&t=8542&sid=1c046b27eaee3861211084f2511b3d67)
 
-Make sure you have the following things installed: [ctrulib](https://github.com/smealum/ctrulib), [citro3d](https://github.com/fincs/citro3d), [sf2d](https://github.com/xerpi/sf2dlib) (sf2d will eventually not be needed, but for now it is)
-
-If one or more of them are not installed, download their code, extract the zip to a folder, open a command prompt in that folder (on Windows: hold shift, right click, click "Open command window here") and then type `make install`. If you get an error regarding "no rule for install" or something similar, make sure you `cd` into the folder with the library's makefile. For example, ctrulib has its makefile in the folder `libctru`.
+Next, [download the `source.zip` or `source.tar.gz` of the latest release of SpriteTools](https://github.com/BtheDestroyer/SpriteTools/releases) and extract it to an empty folder. Open a command window in that folder and run the command `make install` (you may need `sudo` permissions on Linux and macOS). This will install SpriteTools and all of its dependencies.
 
 # 1.1. Starting a New Project
 
-First thing's first, you should [download the latest release of SpriteTools](https://github.com/BtheDestroyer/SpriteTools/releases). Download the included `example.X.zip` (`X` is the version so it will be something like `example.2.1.zip`) and extract it to a folder with no spaces in its path. Personally, I use `C:/3dshacking/PROGRAMNAME/` as my working folder. It should look something like this:
+Download the included `example.X.zip` (`X` is the version so it will be something like `example.2.2.zip`) and extract it to a folder with no spaces in its path. Personally, I use `C:/3dshacking/PROGRAMNAME/` on Windows and ~/Documents/3DSHacking/PROGRAMNAME/ on Linux. It should look something like this:
 
 ![Extracted example](https://puu.sh/t6ZWw/e5cea0bb74.png)
 

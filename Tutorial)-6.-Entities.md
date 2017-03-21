@@ -1,4 +1,4 @@
-### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki)
+### Nav: [(Prev)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames) [(Home)](https://github.com/BtheDestroyer/SpriteTools/wiki) [(Next)](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-7.-Cameras)
 
 **Note:** This tutorial is specifically geared towards beginners who have little to no programming experience. Because of this, a lot of simple stuff will be explained. These explanations will become more scarce as the tutorial goes on as every section expects the reader to have read everything prior to it, so repetition is not needed.
 
@@ -9,8 +9,8 @@ When you start this section of the tutorial, you should already know how to crea
 ```C
 #include <3ds.h>
 #include <spritetools.h>
-
-extern const st_image link_overworld;
+#include <stdio.h>
+#include <link_overworld_png.h>
 
 int main(void)
 {
@@ -18,8 +18,7 @@ int main(void)
   ST_Splashscreen(2510);
   consoleInit(GFX_BOTTOM, NULL);
 
-  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-    link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 
   ST_RenderSetBackground(0x82, 0xE1, 0x11);
   while (aptMainLoop())
@@ -60,14 +59,13 @@ int main(void)
 
 # 6.1. Creating an Entity
 
-First, we need to create an entity using the function `ST_EntityCreateEntity(s64 x, s64 y, u8 animCount)` and free it at the end of our program before freeing our spritesheet with the function `ST_EntityFreeEntity(st_entity *entity)`.
+First, we need to create an entity using the function `ST_EntityCreateEntity(double x, double y, u8 animCount)` and free it at the end of our program before freeing our spritesheet with the function `ST_EntityFreeEntity(st_entity *entity)`.
 
 ```C
 int main(void)
 {
   /* ...Code... */
-  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-    link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+  st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
   st_entity *link_o_e = ST_EntityCreateEntity(50, 50, 8);
   while (aptMainLoop())
   {
@@ -79,12 +77,11 @@ int main(void)
 }
 ```
 
-Now that we have our animation variable, we can add animations to it. Because I have 8 animations (4 walking and 4 standing) I gave my entity 8 animations. If you have more or less, change your creation function to match your own setup (as an unsigned 8 bit int the maximum number of animations per entity is 256). You can add an animation to your entity using the function `ST_EntityAddAnimation(st_entity *entity, st_animation *anim, char *name)` where `name` is the name of your animation. You do not need to free the animations or their frames as they are freed when the entity is freed.
+Now that we have our entity, we can add animations to it. Because I have 8 animations (4 walking and 4 standing) I gave my entity 8 animations. If you have more or less, change your creation function to match your own setup (as an unsigned 8 bit int the maximum number of animations per entity is 256). You can add an animation to your entity using the function `ST_EntityAddAnimation(st_entity *entity, st_animation *anim, char *name)` where `name` is the name of your animation. You do not need to free the animations or their frames as they are freed when the entity is freed.
 
 ```C
 /* ...Code... */
-st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheet(
-  link_overworld.pixel_data, link_overworld.width, link_overworld.height);
+st_spritesheet *link_o_s = ST_SpritesheetCreateSpritesheetPNG(link_overworld_png);
 st_entity *link_o_e = ST_EntityCreateEntity(50, 50, 8);
 
 ST_EntityAddAnimation(link_o_e,
@@ -176,6 +173,7 @@ To make things easier, we can also use the entity's direction value which can be
 #include <spritetools.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <link_overworld_png.h>
 
 int main(void)
 {
