@@ -7,7 +7,6 @@ All the links below are to the tutorial pages for SpriteTools 2.2 and beyond. If
 ### [4. Frames from Spritesheets](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-4.-Frames-from-Spritesheets)
 ### [5. Animations from Frames](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-5.-Animations-from-Frames)
 ### [6. Entities](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-6.-Entities)
-
-### [All Functions, datatypes, etc.](https://github.com/BtheDestroyer/SpriteTools/wiki/All-Functions,-datatypes,-etc.)
+### [7. Cameras](https://github.com/BtheDestroyer/SpriteTools/wiki/Tutorial\)-7.-Cameras)
 
 # [Get the latest release](https://github.com/BtheDestroyer/SpriteTools/releases)
